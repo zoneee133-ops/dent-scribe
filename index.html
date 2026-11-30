@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ДентСкрайб</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="appbar">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">Д</span>
+      <div>
+        <h1>ДентСкрайб</h1>
+        <p class="tagline">Голосовой помощник стоматолога</p>
+      </div>
+    </div>
+    <details class="settings">
+      <summary>Настройки</summary>
+      <div class="settings-body">
+        <label class="field-label" for="apiKey">Ключ Gemini API</label>
+        <input id="apiKey" type="password" autocomplete="off" placeholder="Ключ из aistudio.google.com">
+        <label class="field-label" for="models">Модели по очереди, через запятую</label>
+        <input id="models" type="text">
+        <p class="hint">Демо работает только на тестовых данных. В рабочей версии распознавание и модель будут на серверах в РФ (152-ФЗ).</p>
+      </div>
+    </details>
+  </header>
+
+  <main class="layout">
+    <section class="card input-card">
+      <div class="card-head">
+        <h2>Приём</h2>
+      </div>
+
+      <div class="rec-row">
+        <button id="recBtn" class="btn btn-rec" type="button"><span class="rec-dot" aria-hidden="true"></span><span class="rec-label">Начать запись</span></button>
+        <span id="recTime" class="rec-time" aria-live="polite"></span>
+        <label class="btn btn-ghost upload">Загрузить аудио
+          <input id="fileInput" type="file" accept="audio/*">
+        </label>
+      </div>
+      <p id="audioInfo" class="hint"></p>
+
+      <label class="field-label" for="transcript">Расшифровка</label>
+      <textarea id="transcript" rows="14" placeholder="Врач: Что беспокоит?&#10;Пациент: ..."></textarea>
+      <p class="hint">Можно вставить текст вместо аудио.</p>
+
+      <div class="actions">
+        <button id="sampleBtn" class="btn btn-ghost" type="button">Пример приёма</button>
+        <button id="runBtn" class="btn btn-primary" type="button">Заполнить протокол</button>
+      </div>
+      <p id="status" class="status" role="status"></p>
+    </section>
+
+    <div class="output-col">
+      <section class="card empty-card" id="emptyState">
+        <h2>Здесь появится протокол</h2>
+        <p class="hint">Запишите приём или нажмите «Пример приёма», затем «Заполнить протокол».</p>
+      </section>
+
+      <section class="card" id="output" hidden>
+        <div class="card-head">
+          <h2>Протокол осмотра</h2>
+          <span class="badge">Черновик</span>
+          <button id="copyBtn" class="btn btn-ghost btn-sm head-action" type="button">Скопировать в МИС</button>
+        </div>
+
+        <div id="missing" class="notice" hidden></div>
+
+        <dl class="rows">
+          <div class="row"><dt>Жалобы</dt><dd id="f-complaints"></dd></div>
+          <div class="row"><dt>Анамнез</dt><dd id="f-anamnesis"></dd></div>
+          <div class="row"><dt>Аллергоанамнез</dt><dd id="f-allergies"></dd></div>
+          <div class="row"><dt>Объективно</dt><dd id="f-objective"></dd></div>
+        </dl>
+
+        <h3 class="sub">Зубная формула</h3>
+        <div class="chart-wrap">
+          <div id="chart" class="chart"></div>
+        </div>
+        <div id="legend" class="legend"></div>
+
+        <h3 class="sub">Диагноз <span class="sub-note">со слов врача</span></h3>
+        <ul id="f-diagnoses" class="dx-list"></ul>
+
+        <h3 class="sub">Проведено</h3>
+        <ul id="f-done" class="plain-list"></ul>
+
+        <h3 class="sub">План лечения</h3>
+        <table class="plan">
+          <colgroup><col class="c-tooth"><col><col class="c-cost"></colgroup>
+          <thead><tr><th>Зуб</th><th>Что делаем</th><th class="num">Стоимость</th></tr></thead>
+          <tbody id="f-plan"></tbody>
+        </table>
+
+        <h3 class="sub">Рекомендации</h3>
+        <ul id="f-recs" class="plain-list"></ul>
+      </section>
+
+      <section class="card patient-card" id="patientCard" hidden>
+        <div class="card-head">
+          <h2>Сообщение пациенту</h2>
+          <button id="copyMsgBtn" class="btn btn-ghost btn-sm head-action" type="button">Скопировать</button>
+        </div>
+        <p id="f-message" class="message"></p>
+      </section>
+    </div>
+  </main>
+
+  <script src="demo.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
